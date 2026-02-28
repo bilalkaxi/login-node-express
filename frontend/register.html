@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+</head>
+
+<body>
+    <h2>Register</h2>
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="register()">Register</button>
+    <script>
+        async function register() {
+            const emailInput = document.getElementById("email");
+            const passwordInput = document.getElementById("password");
+
+            const res = await fetch("http://localhost:3000/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    email: emailInput.value,
+                    password: passwordInput.value,
+                })
+            });
+            const data = await res.json();
+            alert(JSON.stringify(data));
+        }
+    </script>
+
+</body>
+
+</html>
